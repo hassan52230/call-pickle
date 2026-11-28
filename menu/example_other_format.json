@@ -1,0 +1,19 @@
+{
+  "categories": [
+    {
+      "name": "Curries",
+      "items": [
+        {"Dish": "Chicken Tikka Masala", "Cost": "$13.95", "Details": "Creamy tomato sauce, served with rice", "Dietary": ["mild"]},
+        {"Dish": "Chana Masala", "Cost": "$11.50", "Details": "Chickpeas, onion, tomato, spices", "Dietary": ["vegan", "medium"]},
+        {"Dish": "Lamb Rogan Josh", "Cost": "$15.25", "Details": "Slow-cooked lamb, Kashmiri chilli", "In Stock": "no"}
+      ]
+    },
+    {
+      "name": "Breads",
+      "items": [
+        {"Dish": "Garlic Naan", "Cost": "$3.50"},
+        {"Dish": "Plain Roti", "Cost": "$2.00", "Dietary": ["vegan"]}
+      ]
+    }
+  ]
+}

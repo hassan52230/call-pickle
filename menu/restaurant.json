@@ -1,0 +1,21 @@
+{
+  "name": "Pickle & Pie Pizzeria",
+  "phone": "+15550100100",
+  "address": "12 Market Street, Springfield",
+  "hours": "Monday to Thursday 11am to 10pm, Friday and Saturday 11am to 11pm, Sunday 12pm to 9pm",
+  "currency": "USD",
+  "delivery_fee": 3.99,
+  "free_delivery_over": 40,
+  "minimum_order": 15,
+  "tax_rate": 0.08,
+  "delivery_area": "Within 5 km of the restaurant (ZIP codes 10001 to 10005)",
+  "delivery_time": "35 to 45 minutes",
+  "pickup_time": "15 to 20 minutes",
+  "payment": "Cash or card when the order arrives or at pickup. We never take card details over the phone.",
+  "policies": [
+    "Allergens: dishes are made in a kitchen that handles gluten, dairy, nuts and eggs. We cannot guarantee any dish is allergen-free.",
+    "Wrong or missing items are refunded or replaced: take the order number and pass it to staff.",
+    "Orders can be cancelled free of charge within 5 minutes of placing them.",
+    "Catering and orders for more than 10 people need 24 hours notice: pass these to staff."
+  ]
+}
