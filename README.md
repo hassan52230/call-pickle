@@ -181,3 +181,9 @@ assistant definition, and the full dev-server call flow. No keys or network need
 - **Privacy:** call audio, transcripts and customer details pass through Vapi, the LLM provider, Make
   and Google. Tell callers that calls are handled by an AI and may be recorded, where your local law
   requires it.
+
+## Author
+
+**Hassan Ghaffar** · GitHub: [@hassan52230](https://github.com/hassan52230)
+
+Questions, ideas or bug reports are welcome: open an issue on this repository.
