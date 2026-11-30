@@ -92,3 +92,25 @@ def test_other_server_messages_are_ignored(client):
 
 def test_health(client):
     assert client.get("/").json()["menu_items"] == 17
+
+
+def test_daily_summary(client):
+    call(client, "place_order", dict(ORDER, confirmed=True), path="/order")  # 2 Margherita + 1 Garlic Bread, $35.85
+    pickup = dict(ORDER, order_type="pickup", items=[{"item_id": "P01", "quantity": 3}], address="")
+    call(client, "place_order", dict(pickup, confirmed=True), path="/order")
+    cancelled = dict(ORDER, items=[{"item_id": "P05", "quantity": 4}])
+    call(client, "place_order", dict(cancelled, confirmed=True), path="/order")
+    orders = client.get("/orders").json()["orders"]
+    client.post(f"/orders/{orders[-1]['order_id']}/status", json={"status": "Cancelled"})
+
+    today = client.get("/summary").json()
+    pickup_total = orders[1]["total"]
+    assert today["orders"] == 2 and today["cancelled"] == 1
+    assert today["delivery"] == 1 and today["pickup"] == 1
+    assert today["revenue"] == f"{35.85 + float(pickup_total):.2f}"
+    assert today["top_items"][0] == {"name": "Margherita Pizza", "quantity": 5}
+    assert "Dill Pickle Pizza" not in [i["name"] for i in today["top_items"]]  # only in the cancelled order
+
+    empty = client.get("/summary", params={"date": "2020-01-01"}).json()
+    assert empty["orders"] == 0 and empty["revenue"] == "0.00" and empty["average_order"] == "0.00"
+    assert client.get("/summary", params={"date": "yesterday"}).status_code == 400

@@ -8,16 +8,17 @@ Run:  python dev_server.py      (or: uvicorn callpickle.server:app --reload)
 """
 
 import json
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Dict, Optional
 
-from fastapi import Body, FastAPI, HTTPException, Request
+from fastapi import Body, FastAPI, HTTPException, Query, Request
 
 import config
 
 from .menu import format_menu_for_voice, format_price, load_menu
 from .orders import check_details, describe_order, new_order_id, price_order
+from .reports import daily_summary
 from .restaurant import load_restaurant
 from .store import STATUSES, CsvStore
 from .vapi import caller_number, extract_tool_calls, tool_results
@@ -151,6 +152,14 @@ def create_app(menu_file: Optional[Path] = None, restaurant_file: Optional[Path]
         if not store.update_status(order_id, match):
             raise HTTPException(404, f"order {order_id} not found")
         return {"order_id": order_id, "status": match}
+
+    @app.get("/summary")
+    def summary(day: Optional[str] = Query(None, alias="date", description="YYYY-MM-DD, default today")) -> Dict:
+        try:
+            when = date.fromisoformat(day) if day else date.today()
+        except ValueError:
+            raise HTTPException(400, "date must look like 2026-11-30") from None
+        return daily_summary(store.list_orders(), when)
 
     @app.get("/calls")
     def list_calls() -> Dict:

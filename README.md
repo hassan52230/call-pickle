@@ -144,7 +144,9 @@ For real phone calls against it, expose it (for example with `ngrok http 8000`) 
 `python scripts/create_assistant.py --dev-url https://<id>.ngrok.app`.
 
 Extra endpoints: `GET /orders`, `POST /orders/{id}/status` with `{"status": "Out for delivery"}`
-(to play the kitchen), `GET /calls`.
+(to play the kitchen), `GET /calls`, and `GET /summary?date=2026-11-30` for an end-of-day report:
+orders, revenue, average order value, delivery vs pickup and the best-selling items (cancelled
+orders are counted separately and add no revenue).
 
 ## Configuration
 
